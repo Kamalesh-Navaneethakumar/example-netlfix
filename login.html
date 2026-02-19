@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - Netflix Style OMDb</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="auth-page">
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo">NETFLIX</div>
+      <nav class="nav-links">
+        <a href="login.html" class="nav-link active">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <h1 class="auth-title">Sign In</h1>
+      <p class="auth-subtitle">Use your demo account to access the movie homepage.</p>
+
+      <form id="login-form">
+        <div class="auth-form-group">
+          <label class="auth-label" for="login-email">Email</label>
+          <input
+            id="login-email"
+            class="auth-input"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-label" for="login-password">Password</label>
+          <input
+            id="login-password"
+            class="auth-input"
+            type="password"
+            placeholder="Your password"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="auth-submit">Sign In</button>
+        <div id="login-error" class="auth-error"></div>
+      </form>
+
+      <div class="auth-footer">
+        New here?
+        <a href="register.html">Create an account</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./auth.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("login-form");
+      const emailInput = document.getElementById("login-email");
+      const passwordInput = document.getElementById("login-password");
+      const errorEl = document.getElementById("login-error");
+
+      // If already logged in, send user to homepage
+      try {
+        const existing = window.localStorage.getItem("omdb_loggedInUser");
+        if (existing) {
+          window.location.href = "index.html";
+          return;
+        }
+      } catch (e) {
+        // ignore and allow login
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        errorEl.textContent = "";
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          errorEl.textContent = "Please fill in both email and password.";
+          return;
+        }
+
+        const result = authLoginUser(email, password);
+        if (!result.ok) {
+          errorEl.textContent = result.error || "Unable to sign in.";
+          return;
+        }
+
+        window.location.href = "index.html";
+      });
+    });
+  </script>
+</body>
+</html>
+

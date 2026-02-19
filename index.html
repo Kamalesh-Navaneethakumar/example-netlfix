@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Netflix Style Landing Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Verified: relative paths use ./styles.css and ./app.js -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Simple auth guard for the protected homepage -->
+  <script>
+    (function () {
+      const KEY = "omdb_loggedInUser";
+      try {
+        const raw = window.localStorage.getItem(KEY);
+        if (!raw) {
+          window.location.href = "login.html";
+        }
+      } catch (e) {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo">NETFLIX</div>
+      <nav class="nav-links">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#" class="nav-link">TV Shows</a>
+        <a href="#" class="nav-link">Movies</a>
+        <a href="#" class="nav-link">Latest</a>
+        <a href="#" class="nav-link">My List</a>
+      </nav>
+    </div>
+    <div class="navbar-right">
+      <form id="search-form" class="search-form">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search movies..."
+          autocomplete="off"
+        />
+        <button type="submit" class="search-button">Search</button>
+      </form>
+      <button id="logout-btn" class="logout-button" type="button">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Unlimited movies, TV shows and more.</h1>
+      <p class="hero-subtitle">Watch anywhere. Cancel anytime.</p>
+      <div class="hero-actions">
+        <button class="hero-btn hero-btn-primary">Play</button>
+        <button class="hero-btn hero-btn-secondary">More Info</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rows Container -->
+  <main class="rows-container">
+    <!-- Trending Now -->
+    <section class="row" data-row-key="trending">
+      <h2 class="row-title">Trending Now</h2>
+      <div class="row-inner">
+        <button class="scroll-btn scroll-btn-left" aria-label="Scroll left">
+          &#10094;
+        </button>
+        <div class="row-scroller" data-query="batman"></div>
+        <button class="scroll-btn scroll-btn-right" aria-label="Scroll right">
+          &#10095;
+        </button>
+      </div>
+    </section>
+
+    <!-- Popular -->
+    <section class="row" data-row-key="popular">
+      <h2 class="row-title">Popular</h2>
+      <div class="row-inner">
+        <button class="scroll-btn scroll-btn-left" aria-label="Scroll left">
+          &#10094;
+        </button>
+        <div class="row-scroller" data-query="avengers"></div>
+        <button class="scroll-btn scroll-btn-right" aria-label="Scroll right">
+          &#10095;
+        </button>
+      </div>
+    </section>
+
+    <!-- Top Picks -->
+    <section class="row" data-row-key="top-picks">
+      <h2 class="row-title">Top Picks</h2>
+      <div class="row-inner">
+        <button class="scroll-btn scroll-btn-left" aria-label="Scroll left">
+          &#10094;
+        </button>
+        <div class="row-scroller" data-query="harry potter"></div>
+        <button class="scroll-btn scroll-btn-right" aria-label="Scroll right">
+          &#10095;
+        </button>
+      </div>
+    </section>
+
+    <!-- Search Results (hidden until used) -->
+    <section class="row row-search hidden" data-row-key="search">
+      <h2 class="row-title" id="search-row-title">Search Results</h2>
+      <div class="row-inner">
+        <button class="scroll-btn scroll-btn-left" aria-label="Scroll left">
+          &#10094;
+        </button>
+        <div class="row-scroller" data-query=""></div>
+        <button class="scroll-btn scroll-btn-right" aria-label="Scroll right">
+          &#10095;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal for Movie Details -->
+  <div id="movie-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close">
+        &times;
+      </button>
+      <div class="modal-body">
+        <div class="modal-poster-wrapper">
+          <img id="modal-poster" class="modal-poster" src="" alt="Poster" />
+        </div>
+        <div class="modal-info">
+          <h2 id="modal-title"></h2>
+          <p id="modal-meta" class="modal-meta"></p>
+          <p id="modal-rating" class="modal-rating"></p>
+          <p id="modal-genre" class="modal-genre"></p>
+          <p id="modal-plot" class="modal-plot"></p>
+        </div>
+      </div>
+      <div id="modal-loading" class="modal-loading hidden">
+        Loading details...
+      </div>
+      <div id="modal-error" class="modal-error hidden"></div>
+    </div>
+  </div>
+
+  <script src="./auth.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

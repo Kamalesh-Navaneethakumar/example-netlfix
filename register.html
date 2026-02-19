@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register - Netflix Style OMDb</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="auth-page">
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo">NETFLIX</div>
+      <nav class="nav-links">
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">Register a demo account to explore the movie homepage.</p>
+
+      <form id="register-form">
+        <div class="auth-form-group">
+          <label class="auth-label" for="register-name">Name</label>
+          <input
+            id="register-name"
+            class="auth-input"
+            type="text"
+            placeholder="Your name"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-label" for="register-email">Email</label>
+          <input
+            id="register-email"
+            class="auth-input"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-label" for="register-password">Password</label>
+          <input
+            id="register-password"
+            class="auth-input"
+            type="password"
+            placeholder="Choose a password"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <button type="submit" class="auth-submit">Create Account</button>
+        <div id="register-error" class="auth-error"></div>
+        <div id="register-success" class="auth-success"></div>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./auth.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("register-form");
+      const nameInput = document.getElementById("register-name");
+      const emailInput = document.getElementById("register-email");
+      const passwordInput = document.getElementById("register-password");
+      const errorEl = document.getElementById("register-error");
+      const successEl = document.getElementById("register-success");
+
+      // If already logged in, send user to homepage
+      try {
+        const existing = window.localStorage.getItem("omdb_loggedInUser");
+        if (existing) {
+          window.location.href = "index.html";
+          return;
+        }
+      } catch (e) {
+        // ignore and allow registration
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        errorEl.textContent = "";
+        successEl.textContent = "";
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!name || !email || !password) {
+          errorEl.textContent = "Please fill in all fields.";
+          return;
+        }
+
+        const result = authRegisterUser({ name, email, password });
+        if (!result.ok) {
+          errorEl.textContent = result.error || "Unable to register.";
+          return;
+        }
+
+        successEl.textContent = "Registration successful! Redirecting to login...";
+
+        setTimeout(function () {
+          window.location.href = "login.html";
+        }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>
+
